@@ -60,5 +60,5 @@ The box arrives. Aurora discovers it. I get a photo. It goes here.
 
 ---
 
-*Status: ✅ Ordered — [Amazon order 106-2695202-9484206](https://www.amazon.com/gp/your-account/order-history)*  
+*Status: ✅ Ordered — Amazon order placed*  
 *Delivery: Est. Wednesday, March 18, 2026*

@@ -45,10 +45,8 @@ layout: default
         <span class="post-meta-item">{{ page.where }}</span>
       {% endif %}
 
-      {% if page.order %}
-        <span class="post-meta-sep">&middot;</span>
-        <span class="post-meta-item">Order #{{ page.order }}</span>
-      {% elsif page.asin %}
+      {% comment %} Never render page.order: order numbers are private. {% endcomment %}
+      {% if page.asin %}
         <span class="post-meta-sep">&middot;</span>
         <span class="post-meta-item">ASIN {{ page.asin }}</span>
       {% endif %}

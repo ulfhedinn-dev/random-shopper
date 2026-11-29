@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Privacy guard (no order numbers or run log in the built site)
+        run: |
+          if [ -e _site/random-shopper-runs.md ] || [ -d _site/random-shopper-runs ]; then
+            echo "::error::The private run log was published."
+            exit 1
+          fi
+          if grep -rEl '[0-9]{3}-[0-9]{7}-[0-9]{7}' _site; then
+            echo "::error::Amazon order numbers found in the built site (files above)."
+            exit 1
+          fi
+          if grep -rEil 'ending in [0-9]{4}' _site; then
+            echo "::error::Card details found in the built site (files above)."
+            exit 1
+          fi

@@ -21,6 +21,12 @@ header_pages:
 google_fonts: true
 illustration_style: "vintage watercolor editorial illustration, warm parchment background, natural history catalog aesthetic"
 
+# Private: the run log holds order numbers and payment details. Never publish it.
+exclude:
+  - random-shopper-runs.md
+  - README.md
+  - docs/
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
