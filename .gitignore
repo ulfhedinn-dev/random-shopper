@@ -6,3 +6,4 @@ Gemfile.lock
 .DS_Store
 .bundle/
 vendor/
+random-shopper-runs.md
